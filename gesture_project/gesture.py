@@ -1,0 +1,37 @@
+import cv2
+import mediapipe as mp
+import pyautogui 
+import time
+
+def count_fingers(lst):
+    cnt = 0
+
+
+    thresh = (lst.landmark[0].y*100-lst.landmark[9].y*100)/2
+
+
+    if (lst.landmark[0].y*100-lst.landmark[9].y*100)/2:
+        cnt +=1
+
+    if (lst.landmark[9].y*100-lst.landmark[12].y*100)>thresh:
+        cnt +=1
+
+    if (lst.landmark[13].y*100-lst.landmark[16].y*100)>thresh:
+        cnt +=1
+
+    if (lst.landmark[17].y*100-lst.landmark[20].y*100)>thresh:
+        cnt +=1
+    
+    if (lst.landmark[5].y*100-lst.landmark[4].x*100)>thresh:
+        cnt +=1
+
+        return cnt
+
+cap = cv2.VideoCapture(0)
+
+
+drawing = mp.solutions.drawing_units
+
+hands = mp.solution.hands
+
+hands_obj = hands.Hands(max_num_hands=1)
